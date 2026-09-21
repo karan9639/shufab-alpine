@@ -56,14 +56,17 @@ const About = () => {
             <div className="relative overflow-hidden rounded-xl mb-6">
               {!imageErrors.about1 ? (
                 <img
-                  src="/assets/DSC6580about.jpg"
-                  alt="Premium footwear manufacturing facility"
-                  className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+                  src="/assets/shufab/shufab-precision-upper-stitching.webp"
+                  alt="Shufab technician performing precision stitching on a footwear upper"
+                  className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="1440"
+                  height="810"
                   loading="lazy"
+                  decoding="async"
                   onError={() => handleImageError("about1")}
                 />
               ) : (
-                <div className="w-full h-64 bg-muted flex items-center justify-center">
+                <div className="w-full aspect-video bg-muted flex items-center justify-center">
                   <p className="text-muted-foreground">Image unavailable</p>
                 </div>
               )}
@@ -95,14 +98,17 @@ const About = () => {
             <div className="relative overflow-hidden rounded-xl mb-6">
               {!imageErrors.about2 ? (
                 <img
-                  src="/assets/DSC0587minabout.jpg"
-                  alt="Advanced manufacturing capabilities and technology"
-                  className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+                  src="/assets/shufab/shufab-footwear-assembly-finishing.webp"
+                  alt="Footwear assembly and finishing process inside the Shufab manufacturing facility"
+                  className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-105"
+                  width="1440"
+                  height="810"
                   loading="lazy"
+                  decoding="async"
                   onError={() => handleImageError("about2")}
                 />
               ) : (
-                <div className="w-full h-64 bg-muted flex items-center justify-center">
+                <div className="w-full aspect-video bg-muted flex items-center justify-center">
                   <p className="text-muted-foreground">Image unavailable</p>
                 </div>
               )}

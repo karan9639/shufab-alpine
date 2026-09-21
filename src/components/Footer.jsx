@@ -25,6 +25,8 @@ const Footer = () => {
               <img
                 src="/assets/AlpineLogoVFinalFooterRight.png"
                 alt="Shufab Shoes company logo"
+                width="2000"
+                height="400"
                 className="h-12 w-auto mb-4 brightness-0 invert cursor-pointer hover:scale-105 transition-transform duration-200"
                 onClick={() => handleNavClick("#home")}
                 loading="lazy"
@@ -39,6 +41,8 @@ const Footer = () => {
               <img
                 src="/assets/30yearscelebfooter.png"
                 alt="Celebrating 30 years of excellence"
+                width="342"
+                height="321"
                 className="h-16 w-auto opacity-80"
                 loading="lazy"
               />
@@ -88,6 +92,7 @@ const Footer = () => {
                 {[
                   { href: "#home", label: "Home" },
                   { href: "#about", label: "About Us" },
+                  { href: "#manufacturing", label: "Manufacturing" },
                   { href: "#quality", label: "Quality Policy" },
                   { href: "#compliance", label: "Compliance" },
                 ].map((link) => (

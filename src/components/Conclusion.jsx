@@ -202,6 +202,39 @@ const Conclusion = () => {
             </p>
           </div>
         </div>
+
+
+        <div
+          className={`mt-10 sm:mt-12 overflow-hidden rounded-2xl bg-slate-950 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 transition-all duration-1000 delay-[1100ms] ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Manufacturing Partnership</span>
+              <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-white">Ready to build the next footwear program?</h3>
+              <p className="mt-3 text-slate-300 leading-relaxed">
+                Connect with Shufab to discuss manufacturing capabilities, quality requirements and a development path
+                aligned to your product needs.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href="mailto:info@shufab.com?subject=Manufacturing%20Enquiry"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-emerald-400 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              >
+                Start a Conversation
+              </a>
+              <button
+                type="button"
+                onClick={() => document.getElementById("manufacturing")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/70"
+              >
+                Revisit Capabilities
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

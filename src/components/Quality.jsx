@@ -232,6 +232,42 @@ const Quality = () => {
             </div>
           </div>
         </div>
+
+
+        <article
+          className={`mt-12 sm:mt-16 overflow-hidden rounded-2xl border border-border bg-card shadow-lg transition-all duration-1000 delay-500 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+          aria-labelledby="sustainability-heading"
+        >
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr] items-stretch">
+            <div className="relative aspect-video lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-slate-900">
+              <img
+                src="/assets/shufab/shufab-solar-energy-sustainability.webp"
+                alt="Solar panels installed at the Shufab facility as part of its sustainability initiatives"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Responsible Operations</span>
+              <h3 id="sustainability-heading" className="mt-3 text-2xl sm:text-3xl font-bold text-foreground">
+                Manufacturing with a long-term view
+              </h3>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Shufab's on-site solar installation reflects a practical approach to integrating cleaner energy into the
+                manufacturing environment while continuing to focus on quality, safety and operational discipline.
+              </p>
+              <div className="mt-6 flex items-center gap-3 rounded-xl bg-primary/10 px-4 py-3 text-sm font-medium text-foreground">
+                <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
+                Solar energy integrated into facility operations
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   )

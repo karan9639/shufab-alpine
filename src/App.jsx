@@ -8,6 +8,7 @@ import Hero from "./components/Hero"
 import Footer from "./components/Footer"
 
 const About = lazy(() => import("./components/About"))
+const ManufacturingShowcase = lazy(() => import("./components/ManufacturingShowcase"))
 const GroupCompanies = lazy(() => import("./components/GroupCompanies"))
 const ManagementTeam = lazy(() => import("./components/ManagementTeam"))
 const Milestones = lazy(() => import("./components/Milestones"))
@@ -35,7 +36,10 @@ function App() {
           document.documentElement.style.setProperty("--animation-duration", "0.01ms")
         }
 
-        const criticalImages = ["/assets/DSC0594min.jpg", "/assets/DSC0579min.jpg", "/assets/AlpineLogoColour.png"]
+        const criticalImages = [
+          "/assets/shufab/shufab-footwear-production-floor.webp",
+          "/assets/AlpineLogoColour.png",
+        ]
 
         const imagePromises = criticalImages.map((src) => {
           return new Promise((resolve) => {
@@ -112,6 +116,12 @@ function App() {
           <ErrorBoundary>
             <Suspense fallback={<LoadingSpinner text="Loading About section..." />}>
               <About />
+            </Suspense>
+          </ErrorBoundary>
+
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingSpinner text="Loading Manufacturing section..." />}>
+              <ManufacturingShowcase />
             </Suspense>
           </ErrorBoundary>
 

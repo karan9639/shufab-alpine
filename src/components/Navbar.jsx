@@ -11,7 +11,7 @@ const Navbar = () => {
     const scrollY = window.scrollY
     setIsScrolled(scrollY > 20)
 
-    const sections = ["home", "about", "quality", "compliance"]
+    const sections = ["home", "about", "manufacturing", "quality", "compliance"]
     const scrollPosition = scrollY + 100
 
     for (const section of sections) {
@@ -72,6 +72,7 @@ const Navbar = () => {
   const navItems = [
     { href: "#home", label: "HOME" },
     { href: "#about", label: "ABOUT US" },
+    { href: "#manufacturing", label: "MANUFACTURING" },
     { href: "#quality", label: "QUALITY" },
     { href: "#compliance", label: "COMPLIANCE" },
   ]
@@ -90,6 +91,8 @@ const Navbar = () => {
             <img
               src="/assets/AlpineLogoColour.png"
               alt="Shufab Shoes"
+              width="544"
+              height="186"
               className="h-8 lg:h-10 w-auto transition-transform duration-200 group-hover:scale-105 cursor-pointer"
               onClick={() => handleNavClick("#home")}
               loading="eager"
@@ -97,13 +100,17 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-8 flex items-baseline space-x-2 lg:space-x-5">
               {navItems.map((item) => (
                 <button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
-                  className={`relative px-3 py-2 text-sm font-medium transition-colors duration-200 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md ${
-                    activeSection === item.href.substring(1) ? "text-primary" : "text-foreground hover:text-primary"
+                  className={`relative px-2.5 lg:px-3 py-2 text-xs lg:text-sm font-semibold tracking-[0.04em] transition-colors duration-200 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md ${
+                    activeSection === item.href.substring(1)
+                      ? "text-primary"
+                      : isScrolled
+                        ? "text-foreground hover:text-primary"
+                        : "text-white/90 hover:text-white"
                   }`}
                   aria-current={activeSection === item.href.substring(1) ? "page" : undefined}
                 >
@@ -121,7 +128,9 @@ const Navbar = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-foreground hover:text-primary hover:bg-muted focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary transition-colors duration-200"
+              className={`inline-flex items-center justify-center p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary transition-colors duration-200 ${
+                isScrolled ? "text-foreground hover:text-primary hover:bg-muted" : "text-white hover:bg-white/10"
+              }`}
               aria-expanded={isMenuOpen}
               aria-label="Toggle navigation menu"
             >
