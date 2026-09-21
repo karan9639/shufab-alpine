@@ -38,7 +38,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[680px] h-[100svh] max-h-[980px] flex items-center overflow-hidden bg-slate-950"
+      className="relative min-h-[620px] h-[100svh] max-h-[940px] flex items-center overflow-hidden bg-slate-950 sm:min-h-[680px]"
       aria-labelledby="hero-heading"
     >
       <div className="absolute inset-0" aria-live="off">
@@ -96,10 +96,10 @@ const Hero = () => {
               </button>
               <button
                 type="button"
-                onClick={() => scrollToSection("compliance")}
+                onClick={() => scrollToSection("contact")}
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/35 bg-white/10 px-6 sm:px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white hover:text-slate-950 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950"
               >
-                View Compliance
+                Contact Us
               </button>
             </div>
           </div>

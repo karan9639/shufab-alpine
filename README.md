@@ -1,90 +1,35 @@
-# Shufab Shoes Website
+# Shufab Website — Production Review
 
-A React + Vite application replicating the Shufab Shoes website design and functionality.
+This build preserves the existing React + Vite + Tailwind architecture and applies a focused production cleanup.
 
-## Project Structure
+## Key fixes
 
-\`\`\`
-Shufab-shoes/
-├── public/
-│ └── assets/
-│ ├── ShufabLogoColour.png
-│ ├── complianceiconorange297x300150x150.png
-│ ├── DSC0587minabout.jpg
-│ ├── DSC6580about.jpg
-│ ├── DSC0579min.jpg
-│ ├── DSC0594min.jpg
-│ ├── DSC6796112.jpg
-│ └── screencapture-Shufabshoes-net-2025-09-18-17_41_03.png
-├── src/
-│ ├── components/
-│ │ ├── Navbar.jsx
-│ │ ├── Hero.jsx
-│ │ ├── About.jsx
-│ │ ├── Quality.jsx
-│ │ ├── Compliance.jsx
-│ │ └── Footer.jsx
-│ ├── App.jsx
-│ ├── main.jsx
-│ └── styles.css
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-\`\`\`
+- Rebuilt the Shufab wordmark assets with transparent backgrounds for clean header/footer use.
+- Added separate blue and white logo variants plus a clean favicon.
+- Reworked desktop/mobile navigation for consistent alignment, active states, keyboard accessibility, and a proper Contact CTA.
+- Rebuilt the footer layout, removed placeholder/broken `#` links and unverified placeholder phone/social links, and retained verified LinkedIn + email contact paths.
+- Improved footer spacing, address formatting, responsive stacking, typography, and logo presentation.
+- Removed the blocking application-wide image loader so the hero can render immediately and improve perceived load/LCP behavior.
+- Added skip navigation, focus states, scroll margins, mobile overflow safeguards, and touch-friendly controls.
+- Corrected the Vite ESM configuration (`__dirname` was invalid with `type: module`).
+- Added canonical metadata, Open Graph metadata, organization structured data, robots.txt, sitemap.xml, theme color, and favicon references.
+- Updated the hero secondary CTA to Contact Us and improved mobile hero minimum height.
+- Preserved optimized WebP manufacturing imagery and existing lazy loading for below-the-fold images.
+- Aligned the primary design token more closely with the blue Shufab brand while preserving green as a secondary/sustainability accent.
 
-## Features
+## Validation completed
 
-- **Responsive Design**: Mobile-first approach with flexible grid and flexbox layouts
-- **Component Architecture**: Modular React components for easy maintenance
-- **Modern Styling**: Single CSS file with modern techniques and responsive breakpoints
-- **Performance Optimized**: Vite build system for fast development and production builds
+- JSX/JS syntax checked with TypeScript parser: PASS.
+- All local `/assets/...` references checked against files on disk: PASS (0 missing).
+- All JSX `<img>` tags checked for `alt`: PASS (0 missing).
+- Internal fragment navigation targets checked: PASS (0 missing).
+- Placeholder `href="#"`, fake placeholder phone link, and old logo references removed.
 
-## Components
+## Build note
 
-- **Navbar**: Navigation with logo and menu links
-- **Hero**: Full-screen hero section with background image and overlay text
-- **About**: Two-column layout with company information and images
-- **Quality**: Full-width banner section with background image
-- **Compliance**: Information section with icon and descriptive text
-- **Footer**: Company information and useful links
+A full `npm run build` could not be executed in the sandbox because package installation from npm timed out and the supplied project did not include dependencies. The source syntax and static asset/link checks above pass. On a normal development machine, run:
 
-## Setup Instructions
-
-1. **Install Dependencies**
-   \`\`\`bash
-   npm install
-   \`\`\`
-
-2. **Start Development Server**
-   \`\`\`bash
-   npm run dev
-   \`\`\`
-
-3. **Build for Production**
-   \`\`\`bash
-   npm run build
-   \`\`\`
-
-4. **Preview Production Build**
-   \`\`\`bash
-   npm run preview
-   \`\`\`
-
-## Technology Stack
-
-- **React 18**: Modern React with hooks
-- **Vite**: Fast build tool and development server
-- **CSS3**: Modern styling with Grid and Flexbox
-- **JavaScript (JSX)**: No TypeScript as per requirements
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## Development
-
-The project uses Vite for fast hot module replacement during development. All components are written in JSX without TypeScript, and styling is handled through a single `styles.css` file for simplicity and maintainability.
+```bash
+npm ci
+npm run build
+```
